@@ -36,11 +36,9 @@ If passing a connection, the connection doesn't need to be opened beforehand. If
 ## Copying a single table
 
 ```csharp
-await using var liteConn = new SqliteConnection("Data Source=:memory:");
-
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     // Assumes the table is in the default "dbo" schema.
     .FromTable("TestData")
     // Optional - change the output table name to something different.
@@ -58,11 +56,9 @@ await liteConn
 If the source table is not part of the default `dbo` schema, use a `TableIdentifier` when identifying the source table:
 
 ```csharp
-await using var liteConn = new SqliteConnection("Data Source=:memory:");
-
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     // Parameters are {schema}, {tableName}.
     .FromTable(new TableIdentifier("FOO", "Bar"))
     .WithAutomaticIndexes()
@@ -76,11 +72,9 @@ You can choose to copy *all* tables or specify a subset.
 To copy all tables from all schemas:
 
 ```csharp
-await using var liteConn = new SqliteConnection("Data Source=:memory:");
-
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     // All tables
     .FromTables()
     .WithAutomaticIndexes()
@@ -104,11 +98,9 @@ await liteConn
 To copy a subset of tables from other or varied schemas:
 
 ```csharp
-await using var liteConn = new SqliteConnection("Data Source=:memory:");
-
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     .FromTables(new TableIdentifier("FOO", "Bar"), new TableIdentifier("dbo", "Foo"))
     .WithAutomaticIndexes()
     .ExecuteAsync();
@@ -119,11 +111,9 @@ await liteConn
 Alternatively, a Sqlite table can be populated using a SQL query that is executed against the source database:
 
 ```csharp
-await using var liteConn = new SqliteConnection("Data Source=:memory:");
-
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     // Parameters are {sql}, {outputTable}
     .FromQuery("SELECT id, first_name, last_name, email FROM TestData WHERE Id <= 3", "QueryData")
     // Optional - it is not possible to determine indexes automatically for queries. They

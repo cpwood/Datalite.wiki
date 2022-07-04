@@ -2,7 +2,7 @@
 
 Sometimes, source data stored as strings needs extra manipulation before it can be stored in more strongly-typed columns in Sqlite. 
 
-For example, CosmosDb (a NoSQL JSON-based document database) is unable to store data as a byte array natively: values must be converted to text using Bas64 encoding first. When retrieving that data, you will most likely want to store the retrieved data as a binary type in Sqlite. To do this, a `Column` can have one or more `StringValueInterpretation` rules applied, for example:
+For example, CosmosDb (a NoSQL JSON-based document database) is unable to store data as a byte array natively: values must be converted to text using Bas64 encoding first. When retrieving that string data, you may want to store it as another type in Sqlite. To accomplish this, a `Column` can have one or more `StringValueInterpretation` rules applied, for example:
 
 ```csharp
 await connection
@@ -14,6 +14,12 @@ await connection
         new Column("image", typeof(byte[]), true, StringValueInterpretation.Base64)
     )
     .ExecuteAsync();
+```
+
+Multiple rules can be combined uising an `|` operator, for example:
+
+```csharp
+StringValueInterpretation.LiteralNullIsNull | StringValueInterpretation.Base64
 ```
 
 ## Rule types

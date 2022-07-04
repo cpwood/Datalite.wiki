@@ -135,3 +135,7 @@ await liteConn
     .AddIndex("email")
     .ExecuteAsync();
 ```
+
+## Known limitations
+
+The schema provided to ADO.NET is used to determine column nullability in the destination Sqlite database. The Postgres driver doesn't provide this information, so all columns are created as nullable in Sqlite.

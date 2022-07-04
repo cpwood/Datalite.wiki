@@ -8,7 +8,7 @@ dotnet add package Datalite.Sources.Databases.SqlServer
 
 ## Connections
 
-You must create a connection to a Sqlite database using either the [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) or [System.Data.SQLite](https://www.nuget.org/packages/System.Data.SQLite) Nuget packages. You can then provide either a `SqlConnection` object or a SQL Server ADO.NET connection string for the SQL Server database. 
+You must create a connection to a Sqlite database using either the [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) or [System.Data.SQLite](https://www.nuget.org/packages/System.Data.SQLite) Nuget packages. You can then provide either a `SqlConnection` object (from [System.Data.SqlClient](https://www.nuget.org/packages/System.Data.SqlClient)) or a SQL Server ADO.NET connection string for the SQL Server database. 
 
 ```csharp
 var connString = "Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433";

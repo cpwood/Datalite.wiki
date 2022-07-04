@@ -8,13 +8,13 @@ dotnet add package Datalite.Sources.Databases.Postgres
 
 ## Connections
 
-You must create a connection to a Sqlite database using either the [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) or [System.Data.SQLite](https://www.nuget.org/packages/System.Data.SQLite) Nuget packages. You can then provide either a `NpgsqlConnection` object or a Postgres ADO.NET connection string for the SQL Server database. 
+You must create a connection to a Sqlite database using either the [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) or [System.Data.SQLite](https://www.nuget.org/packages/System.Data.SQLite) Nuget packages. You can then provide either a `NpgsqlConnection` object (from [Npgsql](https://www.nuget.org/packages/Npgsql)) or a Postgres ADO.NET connection string for the Postgres database. 
 
 ```csharp
 var connString = "Host=localhost;Username=postgres;Password=t0ps3cr3t!;Database=MyDb";
 
 await using var liteConn = new SqliteConnection("Data Source=:memory:");
-await using var sqlConn = new SqlConnection(connString);
+await using var sqlConn = new NpgsqlConnection(connString);
 
 // Using a SqlConnection object
 await liteConn

@@ -1,5 +1,4 @@
-## SQL Server
-### Installation
+## Installation
 
 Install the [Datalite.Sources.Databases.SqlServer](https://www.nuget.org/packages/Datalite.Sources.Databases.SqlServer) package from Nuget:
 
@@ -7,7 +6,7 @@ Install the [Datalite.Sources.Databases.SqlServer](https://www.nuget.org/package
 dotnet add package Datalite.Sources.Databases.SqlServer
 ```
 
-### Connections
+## Connections
 
 You must create a connection to a Sqlite database using either the [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) or [System.Data.SQLite](https://www.nuget.org/packages/System.Data.SQLite) Nuget packages. You can then provide either a `SqlConnection` object or a SQL Server ADO.NET connection string for the SQL Server database. 
 
@@ -34,7 +33,7 @@ await liteConn
 
 If passing a connection, the connection doesn't need to be opened beforehand. If the connection is passed in a *non-open* state, the connection will be *closed* after conclusion of the data migration. If the connection is passed in an *opened* state, it will be *left open* at the conclusion of the data migration.
 
-### Copying a single table
+## Copying a single table
 
 ```csharp
 await using var liteConn = new SqliteConnection("Data Source=:memory:");
@@ -70,7 +69,7 @@ await liteConn
     .ExecuteAsync();
 ```
 
-### Copying multiple tables
+## Copying multiple tables
 
 You can choose to copy *all* tables or specify a subset.
 
@@ -115,7 +114,7 @@ await liteConn
     .ExecuteAsync();
 ```
 
-### Copying data using a query
+## Copying data using a query
 
 Alternatively, a Sqlite table can be populated using a SQL query that is executed against the source database:
 

@@ -70,7 +70,7 @@ await connection
 
 Only those columns defined will be created (even if the source CosmosDb document has more fields). The column name must match the corresponding field name in the CosmosDb document.
 
-Standard [String Value Interpretation Rules](./String Value Interpretation Rules.md) can be applied to the columns.
+Standard [String Value Interpretation Rules](String-Value-Interpretation-Rules)  can be applied to the columns.
 
 ## Indexes
 

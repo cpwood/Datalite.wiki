@@ -90,7 +90,7 @@ await connection
 
 Only those columns defined will be created (even if the source Azure table has more columns). The column name must match the corresponding field name in the Azure table.
 
-Standard [String Value Interpretation Rules](./String Value Interpretation Rules.md) can be applied to the columns.
+Standard [String Value Interpretation Rules](String-Value-Interpretation-Rules) can be applied to the columns.
 
 ## Indexes
 

@@ -6,7 +6,7 @@ Install the [Datalite.Sources.Databases.H2](https://www.nuget.org/packages/Datal
 dotnet add package Datalite.Sources.Databases.H2
 ```
 
-You must also have a [Java Runtime Environment (JRE)]([Java Downloads for All Operating Systems](https://www.java.com/en/download/manual.jsp)) of version 8 or higher installed on your computer. The `java.exe` command must be part of your `PATH` environment variable (which should happen by default with the Java installer).
+You must also have a [Java Runtime Environment (JRE)](https://www.java.com/en/download/manual.jsp) of version 8 or higher installed on your computer. The `java.exe` command must be part of your `PATH` environment variable (which should happen by default with the Java installer).
 
 ## Connections
 

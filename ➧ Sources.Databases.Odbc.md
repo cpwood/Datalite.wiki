@@ -3,7 +3,7 @@
 Install the [Datalite.Sources.Databases.Odbc](https://www.nuget.org/packages/Datalite.Sources.Databases.Odbc) package from Nuget:
 
 ```
-dotnet add package Datalite.Sources.Databases.Postgres
+dotnet add package Datalite.Sources.Databases.Odbc
 ```
 
 ## Limited scope by design

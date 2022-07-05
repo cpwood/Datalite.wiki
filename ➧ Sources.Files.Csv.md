@@ -47,7 +47,7 @@ You can see examples of `CsvConfiguration` objects on the CsvHelper [Getting Sta
 
 ## Copying data with defined columns
 
-It is recommended that you specify columns for your destination table manually. Standard [String Value Interpretation Rules](String Value Interpretation Rules.md) can be applied to the read values before they are stored in columns.
+It is recommended that you specify columns for your destination table manually. Standard [String Value Interpretation Rules](String-Value-Interpretation-Rules) can be applied to the read values before they are stored in columns.
 
 ```csharp
 await connection

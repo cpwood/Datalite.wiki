@@ -29,7 +29,7 @@ var h2Conn = new H2Connection(
 
 await connection
     .Add()
-    .FromH2(BuildConnection())
+    .FromH2(h2Conn)
     .FromTables()
     .WithAutomaticIndexes()
     .ExecuteAsync();
@@ -105,6 +105,7 @@ To copy a subset of tables from other or varied schemas:
 await liteConn
     .Add()
     .FromH2(h2Conn)
+    // Tables FOO.Bar and PUBLIC.FOO
     .FromTables(new TableIdentifier("FOO", "Bar"), new TableIdentifier("PUBLIC", "FOO"))
     .WithAutomaticIndexes()
     .ExecuteAsync();

@@ -16,7 +16,7 @@ var connString = "Host=localhost;Username=postgres;Password=t0ps3cr3t!;Database=
 await using var liteConn = new SqliteConnection("Data Source=:memory:");
 await using var sqlConn = new NpgsqlConnection(connString);
 
-// Using a SqlConnection object
+// Using a NpgsqlConnection object
 await liteConn
     .Add()
     .FromPostgres(sqlConn)

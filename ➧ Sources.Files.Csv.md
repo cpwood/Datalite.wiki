@@ -69,6 +69,9 @@ await connection
         new Column("image", typeof(byte[]), true, StringValueInterpretation.Hex),
         new Column("salary", typeof(decimal), false, StringValueInterpretation.LiteralNullIsNull)
     )
+    // Optional - change the output table name. The default is the
+    // filename without the file extension
+    .ToTable("MyTable")
     // Optional - specify Sqlite indexes
     .AddIndex("id")
     .AddIndex("last_name", "gender")

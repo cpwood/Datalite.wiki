@@ -88,7 +88,7 @@ await using var liteConn = new SqliteConnection("Data Source=:memory:");
 
 await liteConn
     .Add()
-    .FromSqlServer("Persist Security Info=False;User ID=sa;Password=t0ps3cr3t!;Initial Catalog=MyDb;Server=localhost,1433")
+    .FromSqlServer(connString)
     // Tables Foo and Bar
     .FromTables("Foo", "Bar")
     .WithAutomaticIndexes()
